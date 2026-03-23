@@ -96,6 +96,12 @@ async def stream_events():
     yield {"msg": "world"}
 
 
+@router.get("/typed-events", response_class=EventSourceResponse)
+async def stream_typed_events() -> AsyncIterable[Item]:
+    for item in items:
+        yield item
+
+
 app.include_router(router, prefix="/api")
 
 
@@ -263,6 +269,22 @@ def test_sse_on_router_included_in_app(client: TestClient):
         line for line in response.text.strip().split("\n") if line.startswith("data: ")
     ]
     assert len(data_lines) == 2
+
+
+def test_typed_sse_on_router_schema(client: TestClient):
+    """Typed SSE endpoints registered via router must retain contentSchema in OpenAPI."""
+    response = client.get("/openapi.json")
+    assert response.status_code == 200
+    schema = response.json()
+    sse_content = schema["paths"]["/api/typed-events"]["get"]["responses"]["200"][
+        "content"
+    ]["text/event-stream"]
+    item_schema = sse_content["itemSchema"]
+    # The data field must carry contentMediaType + contentSchema, not be absent
+    assert "properties" in item_schema
+    data_prop = item_schema["properties"]["data"]
+    assert data_prop.get("contentMediaType") == "application/json"
+    assert "$ref" in data_prop.get("contentSchema", {})
 
 
 # Keepalive ping tests
