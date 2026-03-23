@@ -1,0 +1,486 @@
+{
+  "task_id": "privrepo-001",
+  "task_type": "private_repo_complex",
+  "work_for_pay_story": "Fix stream item type lost when using include_router()",
+  "prompt": "When a typed SSE or JSONL streaming endpoint is registered via a router, the OpenAPI schema loses the stream item type information \u2014 itemSchema ends up without contentSchema/contentMediaType (SSE) or as an empty object (JSONL). The endpoints stream correctly at runtime, only the generated schema is affected.",
+  "environment": {
+    "repo_source": "private_git",
+    "repo_snapshot": {
+      "repo_name": "unknown-repo",
+      "base_commit": "HEAD",
+      "language_stack": [
+        "python"
+      ]
+    },
+    "setup": {
+      "container": "docker",
+      "commands": [
+        "pip install -r requirements.txt",
+        "pytest -q"
+      ]
+    }
+  },
+  "traces": [
+    {
+      "trace_id": "trace-privrepo-001-run1",
+      "agent": {
+        "harness": "claude_code",
+        "model": "claude-sonnet-4-6",
+        "temperature": 0.2
+      },
+      "events": [
+        {
+          "type": "tool",
+          "name": "Agent",
+          "input": "Explore streaming schema generation",
+          "output_summary": "Perfect! Now I have a comprehensive understanding of the codebase. Let me provide a detailed report."
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "find /Users/aneeshkumar/Documents/deccan-ai/fastapi -type f -name \"*.py\" | grep -E \"(openapi|streaming|response|routing)\" | head -20",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_openapi_schema_type.py"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "find /Users/aneeshkumar/Documents/deccan-ai/fastapi -type f -name \"*.py\" | xargs grep -l \"StreamingResponse\\|SSE\\|JSONL\" | head -30",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_dependency_yield_scope.py"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "ls -la /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/ | grep -E \"\\.py$\"",
+          "output_summary": "-rw-r--r--   1 aneeshkumar  staff    1081 Mar 22 20:42 __init__.py"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "ls -la /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/openapi/ | grep -E \"\\.py$\"",
+          "output_summary": "-rw-r--r--   1 aneeshkumar  staff      0 Mar 22 20:42 __init__.py"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/sse.py",
+          "output_summary": "1\u2192from typing import Annotated, Any"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/responses.py",
+          "output_summary": "1\u2192from typing import Any"
+        },
+        {
+          "type": "tool",
+          "name": "Grep",
+          "input": "streaming|SSE|stream_item|contentSchema|contentMediaType",
+          "output_summary": "46-    get_dependant,"
+        },
+        {
+          "type": "tool",
+          "name": "Grep",
+          "input": "get_stream_item_type|stream_item|is_json_stream|contentMediaType|contentSchema",
+          "output_summary": "353-            operation.setdefault(\"responses\", {}).setdefault(status_code, {})["
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -r \"def get_stream_item_type\" /Users/aneeshkumar/Documents/deccan-ai/fastapi --include=\"*.py\"",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/dependencies/utils.py:def get_stream_item_type(annotation: Any) -"
+        },
+        {
+          "type": "tool",
+          "name": "Grep",
+          "input": "def get_stream_item_type",
+          "output_summary": "226-"
+        },
+        {
+          "type": "tool",
+          "name": "Grep",
+          "input": "is_json_stream|is_sse_stream",
+          "output_summary": "362-    response_model_exclude_none: bool = False,"
+        },
+        {
+          "type": "tool",
+          "name": "Grep",
+          "input": "class APIRoute",
+          "output_summary": "801-            )"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "811\u2192class APIRoute(routing.Route):"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/openapi/utils.py",
+          "output_summary": "1\u2192import copy"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/openapi/utils.py",
+          "output_summary": "340\u2192            if route.status_code is not None:"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/openapi/utils.py",
+          "output_summary": "<tool_use_error>InputValidationError: Read failed due to the following issue:"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/openapi/utils.py",
+          "output_summary": "480\u2192"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py",
+          "output_summary": "1\u2192import asyncio"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "find /Users/aneeshkumar/Documents/deccan-ai/fastapi -type f -name \"*.py\" -path \"*/tests/*\" | xargs grep -l \"JSONL\\|jsonl\\|json.*stream\" | head -5",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_tutorial/test_stream_json_lines/test_tutorial001.py"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_tutorial/test_stream_json_lines/test_tutorial001.py",
+          "output_summary": "1\u2192import importlib"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "find /Users/aneeshkumar/Documents/deccan-ai/fastapi -path \"*/docs_src/stream_json_lines/*\" -name \"*.py\" | head -5",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/docs_src/stream_json_lines/__init__.py"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/docs_src/stream_json_lines/tutorial001_py310.py",
+          "output_summary": "1\u2192from collections.abc import AsyncIterable, Iterable"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -n \"include_router\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/applications.py | head -20",
+          "output_summary": "1358:    def include_router("
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/applications.py",
+          "output_summary": "1358\u2192    def include_router("
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/applications.py",
+          "output_summary": "1458\u2192                from fastapi import FastAPI"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -n \"class APIRouter\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "1005:class APIRouter(routing.Router):"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "1005\u2192class APIRouter(routing.Router):"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "1304\u2192        self.prefix = prefix"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -n \"def include_router\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "1578:    def include_router("
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "1578\u2192    def include_router("
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "1727\u2192                    raise FastAPIError("
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "find /Users/aneeshkumar/Documents/deccan-ai/fastapi -path \"*/tests/*\" -name \"*.py\" | xargs grep -l \"EventSourceResponse\\|contentMediaType\\|contentSchema\" | head -5",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_request_params/test_file/test_required.py"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -n \"openapi\\|schema\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py",
+          "output_summary": "(Bash completed with no output)"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "find /Users/aneeshkumar/Documents/deccan-ai/fastapi -type f -name \"*.py\" | xargs grep -l \"EventSourceResponse.*openapi\\|text/event-stream.*itemSchema\" | head -10",
+          "output_summary": "(Bash completed with no output)"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "find /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests -type f -name \"*sse*\" -o -name \"*stream*\"",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "ls -la /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_tutorial/test_stream_data/",
+          "output_summary": "total 32"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_tutorial/test_stream_data/test_tutorial001.py",
+          "output_summary": "1\u2192import importlib"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -r \"EventSourceResponse\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests --include=\"*.py\" -l | xargs grep -l \"json\\|schema\" | head -5",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py",
+          "output_summary": "150\u2192"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "find /Users/aneeshkumar/Documents/deccan-ai/fastapi -type f -name \"*.py\" -path \"*/docs_src/stream_data/*\" | head -5",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/docs_src/stream_data/__init__.py"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/docs_src/stream_data/tutorial002_py310.py",
+          "output_summary": "1\u2192import base64"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "find /Users/aneeshkumar/Documents/deccan-ai/fastapi -name \"_compat.py\" -o -name \"compat.py\" | head -5",
+          "output_summary": "(Bash completed with no output)"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -r \"from fastapi._compat\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi --include=\"*.py\" | head -3",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/dependencies/models.py:from fastapi._compat import ModelField"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "find /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi -name \"_compat*\"",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/_compat"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "ls -la /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/_compat/",
+          "output_summary": "total 64"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "496\u2192            if is_sse_stream:"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "wc -l /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/openapi/utils.py /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/sse.py",
+          "output_summary": "4956 /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "840\u2192        generate_unique_id_function: Callable[[\"APIRoute\"], str]"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "1750\u2192                    current_dependencies.extend(route.dependencies)"
+        },
+        {
+          "type": "tool",
+          "name": "Grep",
+          "input": "def add_api_route",
+          "output_summary": "1336:    def add_api_route("
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "1336\u2192    def add_api_route("
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "1384\u2192            generate_unique_id_function, self.generate_unique_id_function"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -r \"include_router\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests --include=\"*.py\" -l | grep -i \"stream\\|sse\\|jsonl\" 2>/dev/null || grep -r \"stream_item\\|is_json_stream\\|is_sse_stream\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests --include=\"*.py\" -l",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -n \"include_router\\|router\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py | head -30",
+          "output_summary": "90:router = APIRouter()"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py",
+          "output_summary": "85\u2192    yield ServerSentEvent(raw_data=\"plain text without quotes\")"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py",
+          "output_summary": "250\u2192"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py",
+          "output_summary": "1\u2192import asyncio"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -n \"openapi\\|schema\\|contentSchema\\|itemSchema\\|stream_item\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py | head -30",
+          "output_summary": "(Bash completed with no output)"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -rn \"contentSchema\\|itemSchema\\|stream_item_type\\|is_json_stream\\|is_sse_stream\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/ --include=\"*.py\" -l",
+          "output_summary": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests//test_tutorial/test_server_sent_events/test_tutorial002.py"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_tutorial/test_server_sent_events/test_tutorial002.py",
+          "output_summary": "1\u2192import importlib"
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -n \"contentSchema\\|contentMediaType\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_tutorial/test_server_sent_events/test_tutorial001.py | head -10",
+          "output_summary": "62:                                                    \"contentMediaType\": \"application/json\","
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -n \"contentSchema\\|contentMediaType\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_tutorial/test_server_sent_events/test_tutorial003.py | head -10",
+          "output_summary": "(Bash completed with no output)"
+        },
+        {
+          "type": "tool",
+          "name": "Edit",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py",
+          "output_summary": "The file /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py has been updated successfully."
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "grep -n \"^from\\|^import\" /Users/aneeshkumar/Documents/deccan-ai/fastapi/fastapi/routing.py | grep -i \"default\" | head -5",
+          "output_summary": "41:from fastapi.datastructures import Default, DefaultPlaceholder"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py",
+          "output_summary": "258\u2192def test_sse_on_router_included_in_app(client: TestClient):"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_tutorial/test_stream_json_lines/test_tutorial001.py",
+          "output_summary": "1\u2192import importlib"
+        },
+        {
+          "type": "tool",
+          "name": "Edit",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py",
+          "output_summary": "The file /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py has been updated successfully."
+        },
+        {
+          "type": "tool",
+          "name": "Edit",
+          "input": "/Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py",
+          "output_summary": "The file /Users/aneeshkumar/Documents/deccan-ai/fastapi/tests/test_sse.py has been updated successfully."
+        },
+        {
+          "type": "tool",
+          "name": "Bash",
+          "input": "python -m pytest tests/test_sse.py::test_typed_sse_on_router_schema tests/test_sse.py::test_sse_on_router_included_in_app -xvs 2>&1 | tail -40",
+          "output_summary": "(eval):1: command not found: python"
+        }
+      ],
+      "final_result": "",
+      "duration_ms": 261864,
+      "total_cost_usd": 0.7514171500000002,
+      "session_id": "b7a4e225-2e6e-4da4-b422-e28acfaa1f23",
+      "final_patch_ref": "patches/trace-privrepo-001-run1.diff"
+    }
+  ],
+  "auto_eval": {
+    "checks": [
+      {
+        "name": "unit_tests",
+        "command": "pytest -q"
+      },
+      {
+        "name": "lint",
+        "command": "ruff check ."
+      }
+    ],
+    "result": {
+      "unit_tests": "fail",
+      "lint": "fail"
+    }
+  },
+  "ground_truth": {
+    "type": "gold_patch",
+    "source": "TODO: set after you create the ground-truth patch",
+    "gold_commit": "TODO",
+    "gold_patch_ref": "ground_truth/privrepo-001-gold.diff"
+  },
+  "_meta": {
+    "generated_at": "2026-03-23T05:17:22.994387+00:00",
+    "raw_events_count": 213
+  }
+}

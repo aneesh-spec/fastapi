@@ -1,0 +1,11 @@
+python3 generate_task.py
+  --task-id privrepo-001
+  --task-type private_repo_complex
+  --story "Fix stream item type lost when using include_router()"
+  --prompt "When a typed SSE or JSONL streaming endpoint is registered via a router, the OpenAPI schema loses the stream item type information — itemSchema ends up without contentSchema/contentMediaType (SSE) or as an empty object (JSONL). The endpoints stream correctly at runtime, only the generated schema is affected."
+  --model claude-sonnet-4-6
+  --temperature 0.2
+  --allowed-tools "Bash,Read,Edit,Write,Glob,Grep"
+  --auto-eval-checks "unit_tests:pytest -q,lint:ruff check ."
+  --output task.json
+  --save-raw-events raw_events.json  # optional, for debugging

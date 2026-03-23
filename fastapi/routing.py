@@ -1762,7 +1762,9 @@ class APIRouter(routing.Router):
                 self.add_api_route(
                     prefix + route.path,
                     route.endpoint,
-                    response_model=route.response_model,
+                    response_model=Default(None)
+                    if route.stream_item_type is not None
+                    else route.response_model,
                     status_code=route.status_code,
                     tags=current_tags,
                     dependencies=current_dependencies,
